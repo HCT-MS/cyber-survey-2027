@@ -132,7 +132,7 @@ const CONTACT_TEXT = "문의: 주식회사 에이치시티 김정욱 과장 (jwk
 const NEED = ["이미 요구받음","요구 예상"];
 const PRICE_OPTS = ["500만 원 미만","500만~1,000만 원","1,000만~1,500만 원","1,500만~2,000만 원","2,000만 원 이상","잘 모르겠음"];
 const OUTSRC = ["외부 기관에 의뢰 예정","외부 의뢰 검토 중"];
-const SVC_ROWS = [["sbom","SBOM 분석"],["fuzz","퍼징 시험"]];
+const SVC_ROWS = [["sbom","SBOM 분석"],["fuzz","Fuzzing 시험"]];
 const rowsNeeded = a => SVC_ROWS.filter(([k]) => a.q3 && NEED.includes(a.q3[k]));
 
 const Q = [
@@ -143,7 +143,7 @@ const Q = [
    options:["파워트레인·섀시 제어기(ECU)","게이트웨이","ADAS·카메라·레이더","인포테인먼트·클러스터","BMS·충전(OBC, EVCC 등)","텔레매틱스(TCU)","바디·편의 제어기","센서·액추에이터"], other:true},
   {id:"q3", type:"matrix", required:true, title:"납품 OEM으로부터 아래 항목을 요구받으셨나요?",
    note:"보안기능 시험, 모의해킹·TARA는 주식회사 에이치시티가 제공하지 않는 항목으로, 업계 현황 파악을 위해서만 여쭙니다.",
-   rows:[["sbom","SBOM 분석",""],["fuzz","퍼징 시험",""],["secfn","보안기능 시험","HCT 미제공"],["pentest","모의해킹·TARA","HCT 미제공"]],
+   rows:[["sbom","SBOM 분석",""],["fuzz","Fuzzing 시험",""],["secfn","보안기능 시험","HCT 미제공"],["pentest","모의해킹·TARA","HCT 미제공"]],
    cols:["이미 요구받음","요구 예상","해당 없음·모름"]},
   {id:"q4", type:"matrix", required:true, title:"해당 시험은 어떻게 수행하실 계획입니까?",
    rowsFn:rowsNeeded, cols:[...OUTSRC,"자체 수행(툴 직접 구매·보유)"], show:a=>rowsNeeded(a).length>0},
@@ -151,11 +151,11 @@ const Q = [
    meta:"외부 의뢰·자체 수행 포함, 제품·차종 단위 1건 기준", rowsFn:rowsNeeded, cols:["1건","2~3건","4~5건","6건 이상","미정"], show:a=>rowsNeeded(a).length>0},
   {id:"q6", type:"single", required:true, title:"SBOM 분석 1건(제품 1종)에 적정하다고 생각하는 비용은?",
    meta:"부가세 별도", options:PRICE_OPTS},
-  {id:"q7", type:"single", required:true, title:"퍼징 시험 1건(인터페이스 1종)에 적정하다고 생각하는 비용은?",
+  {id:"q7", type:"single", required:true, title:"Fuzzing 시험 1건(인터페이스 1종)에 적정하다고 생각하는 비용은?",
    meta:"부가세 별도", options:PRICE_OPTS},
-  {id:"q8", type:"multi", required:true, title:"퍼징 시험이 필요한 통신 인터페이스를 모두 선택해 주세요.",
+  {id:"q8", type:"multi", required:true, title:"Fuzzing 시험이 필요한 통신 인터페이스를 모두 선택해 주세요.",
    note:"현재 CAN/CAN FD를 우선 검토 중이며, 응답 결과를 바탕으로 대상 인터페이스 확대를 검토합니다.",
-   options:["CAN","CAN FD","Bluetooth (Classic)","Bluetooth LE","IPv4 (이더넷 기반 IP 통신)","퍼징 시험 필요 없음"], exclusive:"퍼징 시험 필요 없음"},
+   options:["CAN","CAN FD","Bluetooth (Classic)","Bluetooth LE","IPv4 (이더넷 기반 IP 통신)","Fuzzing 시험 필요 없음"], exclusive:"Fuzzing 시험 필요 없음"},
   {id:"q9", type:"single", required:true, title:"납품 OEM은 사이버보안 시험 결과를 어떤 형태로 인정합니까?",
    meta:"가장 가까운 것 하나", options:["OEM이 지정한 기관의 결과만 인정", "공인시험기관(ISO/IEC 17025)에서 발급한 시험성적서 필요", "OEM 지정 양식의 보고서면 기관 무관", "외부 기관 시험성적서면 기관 무관", "협력사 자체 시험 결과도 인정", "아직 기준을 모름"]},
   {id:"q10", type:"single", required:true, title:"서비스가 개시되면 안내 메일을 받으시겠습니까?",
@@ -189,10 +189,10 @@ function renderIntro(){
   $("#top").hidden = true;
   view.innerHTML = `<section class="hero fade">
     <div class="brand">주식회사 에이치시티</div>
-    <h1>자동차 사이버보안 시험<br>(SBOM·퍼징) 수요조사</h1>
+    <h1>자동차 사이버보안 시험<br>(SBOM·Fuzzing) 수요조사</h1>
     <p>자동차 사이버보안 관리체계(CSMS) 인증이 2027년 8월 14일부터 종전 차종까지 확대 적용되면서, OEM의 협력사 사이버보안 증적 요구가 늘고 있습니다. 주식회사 에이치시티는 아래 두 가지 시험 대행 서비스의 2027년 개시를 검토하고 있습니다.</p>
     <div class="svc"><b>SBOM 분석</b><span>제품 소프트웨어(펌웨어 바이너리 포함)의 오픈소스 구성요소를 식별해 SBOM(SPDX/CycloneDX)과 알려진 취약점·라이선스 위험 보고서를 제공합니다.</span></div>
-    <div class="svc"><b>퍼징 시험</b><span>제어기 통신 인터페이스(CAN/CAN FD 우선)에 비정상 입력을 넣어 오동작·멈춤 여부를 확인하고 결과보고서를 제공합니다.</span></div>
+    <div class="svc"><b>Fuzzing 시험</b><span>제어기 통신 인터페이스(CAN/CAN FD 우선)에 비정상 입력을 넣어 오동작·멈춤 여부를 확인하고 결과보고서를 제공합니다.</span></div>
     <p class="scope"><b>제공하지 않는 항목:</b> 보안기능 시험, 모의해킹, TARA, CSMS 컨설팅</p>
     <div class="chips"><span>약 2분</span><span>로그인 불필요</span><span>회사별 응답 비공개</span></div>
     <div class="note">응답 내용은 수요 파악을 위한 통계 목적으로만 사용하며, 회사별 응답은 외부에 공개하거나 제3자에게 제공하지 않습니다.<br>사이버보안 담당자가 아니시면 담당자께 이 설문을 전달해 주시면 감사하겠습니다.</div>
